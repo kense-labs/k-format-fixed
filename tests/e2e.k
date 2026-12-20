@@ -8,5 +8,6 @@ fn main() {
     assert(format_fixed::read_columns("aaa\r\n\xff", widths, true, fields, line, col) == 4 && line == 2 && col == 1);
     assert(format_fixed::read_columns("abc", [1, -1], false, fields, line, col) == 1 && fields.len == 12);
     var again: format_fixed::Column[>..] = []; assert(format_fixed::read_columns(copy, widths, true, again, line, col) == 0 && again[5].next == fields[5].next);
+    var f4:    format_fixed::Column[>..] = []; assert(format_fixed::read_columns("😀ab", [1, 2], true, f4, line, col) == 0 && f4.len == 2);
     print("E2E OK");
 }
