@@ -1,15 +1,14 @@
-# 固定列宽记录接口草案
+# format_fixed API
 
-建议导入名为 `format_fixed`。以下为讨论用伪签名，未承诺 K ABI。
+Import as `format_fixed`.
 
-```text
-read_columns(input, options) -> Result
-fixed_diagnostic(error) -> Diagnostic
+```k
+struct Column { line: i64, index: i64, start: i64, stop: i64, next: i64 }
+
+fn fixed_diagnostic(rc: i64) -> const u8[:]
+fn read_columns(s: const u8[:], widths: const i64[:], unicode: bool, out: Column[>..]&, line: i64&, col: i64&) -> i64
+fn total_width(widths: const i64[:]) -> i64, bool
+fn slice(s: const u8[:], c: Column) -> const u8[:]
+fn trimmed(s: const u8[:], c: Column) -> const u8[:]
+fn format_field(value: const u8[:], width: i64, fill: u8, right_align: bool, out: u8[>..]&) -> bool
 ```
-
-| 契约 | 含义 |
-| --- | --- |
-| 输入 | 交换记录与编码设置，首个夹具使用「为固定列宽记录构造最小有效交换记录与编码设置，调用 read_columns。对照组覆盖空列、特殊字符及混合换行」 |
-| 成功 | 返回规范字段或编码文本，可按[验收用例](ACCEPTANCE.md)复核 |
-| 失败 | 保留错误分类和出错上下文。畸形字段返回行列信息 |
-| 生命周期 | 调用方持有输入。跨调用保存的数据须显式复制或转移所有权 |

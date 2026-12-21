@@ -2,6 +2,14 @@
 
 All notable changes to `k-format-fixed` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- `total_width`, `slice`, `trimmed`, and `format_field` helpers for fixed-width records.
+
+### Changed
+- Eliminated intermediate `pending` allocation in `read_columns` and added upfront ASCII record-length validation.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
