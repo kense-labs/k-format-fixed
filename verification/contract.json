@@ -1,1 +1,15 @@
-{"scope":"按字节或 Unicode 码点宽度解析固定列，支持零宽列、空行、无末尾换行以及混合 CR、LF、CRLF。返回原始字段和行尾范围，数据错误给出一基行号和字节列，配置错误标出列序号。未计算字形簇或终端显示宽度。","domain":"两列各 0–3 单位、中间零宽列、第二行长度 0–6 与三种换行，核对字段偏移、空列、行尾、错误位置和失败保留。另测 UTF-8、非法字节、特殊字符、混合行尾逐字节复原及重放。","mutant":["i + 1 == widths.len","i == widths.len"]}
+{
+  "scope": "按字节或 Unicode 码点宽度解析固定列，支持零宽列、空行、无末尾换行以及混合 CR、LF、CRLF。返回原始字段和行尾范围，数据错误给出一基行号和字节列，配置错误标出列序号。未计算字形簇或终端显示宽度。",
+  "domain": "两列各 0–3 单位、中间零宽列、第二行长度 0–6 与三种换行，核对字段偏移、空列、行尾、错误位置和失败保留。另测 UTF-8、非法字节、特殊字符、混合行尾逐字节复原及重放。",
+  "mutant": [
+    "                at += n;\n                out.push(Column { line: line, index: i + 1, start: start, stop: at, next: if i + 1 == wlen { p } else { at } });",
+    "                at += n;\n                out.push(Column { line: line, index: i + 1, start: start, stop: at, next: if i == wlen { p } else { at } });"
+  ],
+  "verifiedBounds": {
+    "full": 337,
+    "prefix": 336,
+    "previousFull": 336,
+    "previousSource": "ec5a93d9512c777f7b372feca3e7cd9136eb7537",
+    "preservedRowsSha256": "2b4114e14057cc4c9ebf1713d64ee47146bc67e9f36adf2c33e0d26015bcc06d"
+  }
+}
